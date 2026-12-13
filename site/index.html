@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiya Gandhi — solo in the mountains</title>
+<meta name="claude:search" content="Personal travel website of an Indian solo traveller and mountain lover who looks for companions to join her Himalayan trips. It opens with a revolving Earth that zooms in to reveal a mountain photo hero with a cursor trail of destination photos, then scroll-expanding full-screen trip photos, a journal where a paper plane traces a dotted route through blog posts, long blog pages, and a polaroid wall on a red thread with fairy lights. White, forest green and sky blue, Arial type, like a travel blog crossed with an adventure brand site.">
+<style>
+/* Plan: white ground, forest green #1e4d3a dominant ink, sky blue #2f78a8 support, warm thread red only on the polaroid wall. Arial everywhere. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--soft:light-dark(#eef4f0,#16201b);--ink:light-dark(#14241c,#e8efea);--mut:light-dark(#566a60,#9fb2a8);--grn:light-dark(#1e4d3a,#7cc4a0);--grn2:#2f6b4f;--blu:light-dark(#2f78a8,#7dbde6);--line:light-dark(#dbe6df,#26332c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.015em}h2{font-size:clamp(32px,4.6vw,52px)}h3{font-size:22px}
+a{color:inherit}img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}.mut{color:var(--mut)}.sec{padding:clamp(70px,10vw,140px) 0}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;border:0;background:var(--grn2);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background .3s,transform .3s}.btn:hover{background:#245a41}
+.btn.ln{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.ln:hover{background:rgba(127,127,127,.12)}
+.more{color:var(--blu);font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+[data-r]{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}[data-r].in{opacity:1;transform:none}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 50%,#0f3350 0%,#06182a 55%,#030b14 100%);display:grid;place-items:center;transition:opacity 1.1s ease}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro p{position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:#cfe3f2;font-size:clamp(15px,2vw,18px);margin:0;letter-spacing:.02em;transition:opacity .6s}
+#intro.out{opacity:0;pointer-events:none}#intro.out p{opacity:0}
+#site{transform-origin:50% 40%}#site.zoom{animation:zin 1.6s cubic-bezier(.2,.7,.2,1) both}@keyframes zin{from{transform:scale(1.18);filter:blur(6px)}to{transform:none;filter:none}}
+</style>
+<div id="intro" aria-hidden="true"><canvas id="eg"></canvas><p>Finding the mountains…</p></div>
+
+<div id="site">
+<style>
+#nav{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+#nav.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+#nav .w{display:flex;align-items:center;gap:18px;height:72px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+#nav nav{display:flex;gap:2px}#nav nav a{text-decoration:none;padding:10px 14px;border-radius:99px;opacity:.85}#nav nav a:hover,#nav nav a.on{opacity:1;background:rgba(127,127,127,.18)}
+#burger{display:none;width:46px;height:46px;border:0;background:none;cursor:pointer}#burger svg{width:28px;height:28px}
+#menu{position:fixed;inset:0;z-index:49;background:var(--grn2);color:#fff;padding:110px 26px 40px;display:flex;flex-direction:column;gap:4px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+#menu.open{transform:none}#menu a{font-weight:700;font-size:clamp(34px,10vw,52px);line-height:1.25;text-decoration:none}
+@media(max-width:900px){#nav nav,#nav .nb{display:none}#burger{display:block}}
+</style>
+<header id="nav"><div class="w">
+<a href="#home" class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 26 L12 10 L17 18 L21 12 L30 26 Z"/><path d="M10 13.5 L12 10 L14 13.5"/></svg>Jiya Gandhi</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#trips">Trips 2027</a><a href="#journal">Journal</a><a href="#about">About me</a></nav>
+<a href="#join" class="btn nb" style="min-height:44px">Travel with me</a>
+<button id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div></header>
+<div id="menu"><a href="#home">Home</a><a href="#trips">Trips 2027</a><a href="#journal">Journal</a><a href="#about">About me</a><a href="#join">Travel with me</a></div>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+<style>
+#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center;isolation:isolate}
+#hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translate(-1%,-1%)}}
+#hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,30,22,.28),rgba(10,30,22,.12) 40%,rgba(10,30,22,.45))}
+#trail{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#trail img{position:absolute;width:clamp(110px,13vw,190px);aspect-ratio:4/5;object-fit:cover;border:5px solid #fff;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35);translate:-50% -50%}
+.hc{position:relative;z-index:1;max-width:980px;padding:0 20px;pointer-events:none}.hc a{pointer-events:auto}
+#hero h1{font-size:clamp(40px,7.2vw,96px);line-height:1.02;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hc p{font-size:clamp(17px,1.9vw,21px);max-width:44ch;margin:22px auto 30px;text-shadow:0 1px 16px rgba(0,0,0,.45)}
+.hc .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.hc .btn.ln{color:#fff;background:rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.hint{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:14px;color:rgba(255,255,255,.85);z-index:1;pointer-events:none}
+</style>
+<div id="hero">
+<img id="heroimg" src="img/hero.jpg" alt="Snow-covered Himalayan peaks under a partly cloudy sky" fetchpriority="high">
+<div id="trail" aria-hidden="true"></div>
+<div class="hc">
+<h1>Solo by choice, mountain girl at heart.</h1>
+<p>I'm Jiya — an Indian solo traveller who keeps running back to the Himalaya. I start most trips alone. I rarely finish them that way.</p>
+<div class="row"><a href="#trips" class="btn">Join a 2027 trip</a><a href="#journal" class="btn ln">Read my journal</a></div>
+</div>
+<p class="hint" id="hint">Move your cursor across the mountains</p>
+</div>
+
+<style>
+.intro2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.intro2 h2{font-size:clamp(30px,4.2vw,50px)}.intro2 p{font-size:19px;color:var(--mut);margin:22px 0 0;max-width:52ch}
+.intro2 .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/5}.intro2 .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}.intro2 .ph:hover img{transform:scale(1.05)}
+@media(max-width:820px){.intro2{grid-template-columns:minmax(0,1fr)}.intro2 .ph{aspect-ratio:4/3}}
+</style>
+<section class="sec"><div class="w intro2">
+<div><h2 data-r>I grew up in Delhi looking at the hills on calendar pages. Now I spend half the year inside them.</h2>
+<p data-r>My first solo trip was a shaky overnight bus to Manali with a backpack that was far too heavy. Since then it's been high passes, shared jeeps, homestay kitchens and a lot of chai at strange hours. I'm a mountain person through and through — give me a cold morning and a long trail over a beach any day.</p>
+<p data-r>This is where I keep my stories, plan the next climbs, and find a few good people to come along.</p></div>
+<div class="ph" data-r><img src="img/x_thangu.jpg" alt="Snow-capped peaks rising out of the clouds in Thangu valley, Sikkim" loading="lazy"></div>
+</div></section>
+
+<style>
+#exp{background:var(--soft)}
+.exh{max-width:760px}.exh p{color:var(--mut);font-size:19px;margin:18px 0 0}
+.exg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:60px;align-items:start}
+.exst{position:sticky;top:96px;border-radius:24px;overflow:hidden;aspect-ratio:4/5}
+.exst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 1.6s cubic-bezier(.2,.7,.2,1)}.exst img.on{opacity:1;transform:none}
+.exl>div{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:20px 0;opacity:.3;transition:opacity .6s}.exl>div.on{opacity:1}
+.exl h3{font-size:clamp(26px,3vw,36px);margin-bottom:14px}.exl p{margin:0 0 12px;color:var(--mut);font-size:18px}
+.exl .mob{display:none;border-radius:18px;overflow:hidden;aspect-ratio:4/3;margin-bottom:20px}.exl .mob img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.exg{grid-template-columns:minmax(0,1fr)}.exst{display:none}.exl>div{min-height:0;opacity:1;padding:0 0 46px}.exl .mob{display:block}}
+</style>
+<section class="sec" id="exp"><div class="w">
+<div class="exh"><h2 data-r>Spiti, the way I lived it</h2><p data-r>Everyone posts the monastery on the cliff. Nobody tells you about the kitchen, the cold, the shepherds or the silence. Here's the Spiti I actually got to know over three weeks, two of them alone.</p></div>
+<div class="exg"><div class="exst" id="exst"></div><div class="exl" id="exl"></div></div>
+</div></section>
+
+<style>
+.seh{padding:clamp(80px,10vw,130px) 0 30px}.seh p{color:var(--mut);font-size:19px;max-width:56ch;margin:18px 0 0}
+.sx{height:240vh;position:relative}
+.sx-st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.sx-im{position:absolute;inset:0;clip-path:inset(22% 30% round 24px);will-change:clip-path}
+.sx-im img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);will-change:transform}
+.sx-im::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,25,18,.1),rgba(8,25,18,.55));opacity:var(--o,0)}
+.sx-cap{position:absolute;left:0;right:0;bottom:13%;text-align:center;font-weight:700;font-size:18px;color:var(--ink)}
+.sx-cap span{display:block;font-weight:400;color:var(--mut);font-size:15px}
+.sx-tx{position:relative;z-index:2;color:#fff;text-align:center;padding:0 22px;max-width:860px;opacity:0;transform:translateY(30px)}
+.sx-tx h3{font-size:clamp(38px,7vw,92px);line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.sx-tx .dt{font-size:clamp(16px,1.8vw,20px);margin:16px auto 0;font-weight:700}
+.sx-tx p{font-size:clamp(16px,1.7vw,19px);margin:14px auto 26px;max-width:52ch;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.sx-tx .btn{background:#fff;color:#14241c}
+</style>
+<section id="seats"><div class="w seh"><h2 data-r>Seats open for 2027</h2><p data-r>Four mountain trips I'm planning next year, each with room for four to six people. Scroll, and step inside each one.</p></div><div id="sxl"></div></section>
+
+<style>
+.jp{display:grid;gap:clamp(40px,6vw,70px);margin-top:50px}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;text-decoration:none}
+.jrow:nth-child(even) .jim{order:2}
+.jim{border-radius:20px;overflow:hidden;aspect-ratio:3/2}.jim img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.jrow:hover .jim img{transform:scale(1.06)}
+.jrow .pl{color:var(--grn);font-weight:700;margin:0 0 8px}.jrow h3{font-size:clamp(26px,3vw,38px)}.jrow p{color:var(--mut);margin:14px 0 18px;font-size:18px}
+@media(max-width:760px){.jrow{grid-template-columns:minmax(0,1fr)}.jrow:nth-child(even) .jim{order:0}}
+</style>
+<section class="sec"><div class="w"><h2 data-r>From my journal</h2><div class="jp" id="hj"></div><p style="margin-top:50px" data-r><a href="#journal" class="btn ln">All stories</a></p></div></section>
+
+<style>
+#tw{background:var(--grn2);color:#fff}
+.twg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.twg p{font-size:19px;color:#dbeadf;margin:18px 0 0}.twg ul{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.twg li{padding:20px 0;border-top:1px solid rgba(255,255,255,.22);font-size:18px}.twg li b{display:block;font-size:20px;margin-bottom:4px;color:#fff}.twg li span{color:#dbeadf}
+.twg .btn{background:#fff;color:#14241c;margin-top:28px}
+@media(max-width:820px){.twg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="tw"><div class="w twg">
+<div><h2 data-r>Looking for a few good travel buddies</h2><p data-r>I love travelling alone, but some views deserve a second pair of eyes. If you're the kind of person who's happy with a dal-chawal dinner, an early alarm and a long walk, we'll get along.</p><a href="#join" class="btn" data-r>Ask to come along</a></div>
+<ul data-r>
+<li><b>We talk before we pack</b><span>A video call first, so we both know what we're signing up for.</span></li>
+<li><b>Costs split straight down the middle</b><span>No commissions, no packages. Shared sheet, shared bills.</span></li>
+<li><b>Together, not glued</b><span>Mornings on the trail together, afternoons yours to wander.</span></li>
+<li><b>Mountains first</b><span>We go slow, respect the altitude, and leave nothing behind but footprints.</span></li>
+</ul></div></section>
+</section>
+
+<!-- ================= TRIPS ================= -->
+<section class="page" id="p-trips">
+<style>
+.ph1{padding:clamp(120px,16vw,170px) 0 30px}.ph1 h1{font-size:clamp(42px,7vw,88px)}.ph1 p{color:var(--mut);font-size:19px;max-width:56ch;margin:18px 0 0}
+.tl{display:grid;gap:clamp(50px,7vw,90px);padding:40px 0 120px}
+.tr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;text-decoration:none}
+.tr:nth-child(even) .tri{order:2}
+.tri{border-radius:22px;overflow:hidden;aspect-ratio:16/11}.tri img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.tr:hover .tri img{transform:scale(1.05)}
+.tr .dt{color:var(--grn);font-weight:700;margin:0 0 10px}.tr h2{font-size:clamp(30px,3.6vw,44px)}.tr p{color:var(--mut);margin:14px 0}
+.seats{display:flex;align-items:center;gap:12px;margin:18px 0 22px;font-size:15px}.seats i{flex:1;max-width:200px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.seats i b{display:block;height:100%;background:var(--blu)}
+@media(max-width:820px){.tr{grid-template-columns:minmax(0,1fr)}.tr:nth-child(even) .tri{order:0}}
+</style>
+<div class="w"><header class="ph1"><h1 data-r>Trips for 2027</h1><p data-r>Four mountain trips, small groups, real homestays. Prices are my estimate per person on a shared-cost basis, from the trailhead town. Travel to the start point is on you.</p></header><div class="tl" id="tl"></div></div>
+</section>
+
+<!-- ================= TRIP DETAIL ================= -->
+<section class="page" id="p-trip">
+<style>
+.tdh{position:relative;height:78svh;min-height:480px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.tdh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.tdh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,25,18,.05) 30%,rgba(8,25,18,.65))}
+.tdh .w{width:100%;padding-bottom:clamp(36px,6vw,70px);position:relative;z-index:1}.tdh h1{font-size:clamp(40px,7vw,90px)}.tdh p{font-size:19px;margin:12px 0 0;font-weight:700}
+.tdg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);padding:clamp(50px,7vw,90px) 0 120px;align-items:start}
+.tdg .lead{font-size:20px;margin:0 0 34px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:40px}
+.facts div{background:var(--bg);padding:16px 18px}.facts span{display:block;color:var(--mut);font-size:14px}.facts b{font-size:19px}
+.plan{list-style:none;padding:0;margin:20px 0 40px;border-left:2px solid var(--line)}
+.plan li{position:relative;padding:0 0 26px 28px}.plan li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--grn2)}
+.plan small{color:var(--grn);font-weight:700;font-size:14px}.plan h3{font-size:20px;margin:2px 0 4px}.plan p{margin:0;color:var(--mut)}
+.ask{position:sticky;top:96px;background:var(--soft);border-radius:24px;padding:clamp(22px,3vw,34px)}
+.ask h3{font-size:26px;margin-bottom:8px}
+.fl{display:block;margin:0 0 16px}.fl span{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.fl input,.fl textarea,.fl select{width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}.fl textarea{min-height:110px;resize:vertical}
+.err{color:#c0392b;font-size:15px;min-height:22px;margin:0 0 8px}.ok{background:var(--grn2);color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 14px}
+@media(max-width:900px){.tdg{grid-template-columns:minmax(0,1fr)}.ask{position:relative;top:0}}
+</style>
+<div id="tdet"></div>
+</section>
+
+<!-- ================= JOURNAL ================= -->
+<section class="page" id="p-journal">
+<style>
+body.plane,body.plane a,body.plane button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M3 15 L31 3 L21 31 L16 19 Z' fill='%23ffffff' stroke='%231e4d3a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 19 L31 3' stroke='%231e4d3a' stroke-width='2'/%3E%3C/svg%3E") 30 4,auto}
+.jw{position:relative;padding:40px 0 60px}
+#jsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.jl{display:grid;gap:clamp(90px,12vw,160px);position:relative;z-index:1}
+.jl .jrow h3{font-size:clamp(28px,3.4vw,44px)}
+.pin{fill:var(--bg);stroke:var(--blu);stroke-width:3;transition:fill .4s}.pin.on{fill:var(--blu)}
+@media(max-width:760px){.jl{gap:90px}}
+</style>
+<div class="w"><header class="ph1"><h1 data-r>Journal</h1><p data-r>Places I've already walked through, and the people who walked with me. Follow the plane — it's flown this route before.</p></header>
+<div class="jw" id="jw"><svg id="jsvg" aria-hidden="true"><defs><mask id="jm" maskUnits="userSpaceOnUse"><path id="jmp" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs><path id="jdot" fill="none" style="stroke:var(--grn)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 13" mask="url(#jm)"/><g id="jpins"></g><g id="jplane"><path d="M-14 -6 L16 0 L-14 6 L-8 0 Z" fill="#fff" stroke="#1e4d3a" stroke-width="2" stroke-linejoin="round"/><path d="M-8 0 L16 0" stroke="#1e4d3a" stroke-width="1.6"/></g></svg>
+<div class="jl" id="jl"></div></div>
+</div>
+<style>
+#wall{background:#f7f3ea;color:#2a2622;padding:clamp(70px,9vw,120px) 0 clamp(80px,10vw,140px);overflow:hidden}
+:root[data-theme=dark] #wall{background:#1a1714;color:#efe8dc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #wall{background:#1a1714;color:#efe8dc}}
+.wl{position:relative;max-width:1180px;margin:0 auto;height:clamp(520px,62vw,700px)}
+#wsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.pol{position:absolute;width:clamp(120px,19%,220px);background:#fff;padding:10px 10px 0;box-shadow:0 14px 30px rgba(40,30,20,.25);transform:rotate(var(--r));transform-origin:50% 0;transition:transform .5s;z-index:1;text-decoration:none;color:#2a2622}
+.pol:hover{transform:rotate(calc(var(--r) * -.6)) scale(1.05);z-index:3}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover}.pol span{display:block;font:italic 15px/1 Georgia,serif;text-align:center;padding:12px 0 14px}
+.pol::before{content:"";position:absolute;top:-9px;left:50%;width:14px;height:22px;margin-left:-7px;background:#b98a5a;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.wt{position:absolute;font-family:Georgia,"Times New Roman",serif;font-style:italic;color:inherit;margin:0;z-index:2}
+.wt.big{font-size:clamp(34px,5.4vw,66px);left:0;right:0;text-align:center;bottom:0}
+.wt.s{font-size:clamp(15px,1.6vw,19px);opacity:.75;max-width:18ch}
+.bulb{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
+@media(max-width:700px){.wl{height:760px}.pol{width:42%}.wt.s{display:none}}
+</style>
+<section id="wall"><div class="w"><div class="wl" id="wl"><svg id="wsvg" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe28a"/><stop offset=".35" stop-color="#ffd25e" stop-opacity=".8"/><stop offset="1" stop-color="#ffcc4d" stop-opacity="0"/></radialGradient></defs><g id="wth"></g></svg></div></div></section>
+</section>
+
+<!-- ================= BLOG ================= -->
+<section class="page" id="p-blog">
+<style>
+.bh{position:relative;height:86svh;min-height:500px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.bh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.bh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,25,18,0) 35%,rgba(8,25,18,.7))}
+.bh .w{width:100%;padding-bottom:clamp(36px,6vw,70px)}.bh h1{font-size:clamp(38px,6.4vw,84px);max-width:16ch}.bh p{margin:14px 0 0;font-size:18px}
+.art{max-width:740px;margin:0 auto;padding:clamp(50px,7vw,90px) clamp(18px,4vw,40px) 40px}
+.art .back{display:inline-flex;min-height:44px;align-items:center;color:var(--mut);text-decoration:none;margin-bottom:24px}
+.art p{font-size:19px;line-height:1.75;margin:0 0 22px}.art h2{font-size:clamp(28px,3.4vw,36px);margin:56px 0 18px;color:var(--grn)}
+.art figure{margin:40px calc(-1 * clamp(0px,8vw,120px));}.art figure img{width:100%;border-radius:18px;aspect-ratio:16/10;object-fit:cover}.art figcaption{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
+.art blockquote{margin:36px 0;padding:6px 0 6px 24px;border-left:4px solid var(--blu);font-size:22px;line-height:1.5;font-style:italic}
+.tip{background:var(--soft);border-radius:18px;padding:22px 24px;margin:30px 0}.tip p{margin:0 0 10px;font-size:17px}.tip p:last-child{margin:0}
+.nextb{border-top:1px solid var(--line);margin-top:60px;padding-top:30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:820px){.art figure{margin:34px 0}}
+</style>
+<div id="bdet"></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="p-about">
+<style>
+.abh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(120px,15vw,160px) 0 70px}
+.abh .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/5}.abh img{width:100%;height:100%;object-fit:cover}
+.abh h1{font-size:clamp(42px,6.4vw,84px)}.abh p{font-size:19px;color:var(--mut);margin:20px 0 0;max-width:52ch}
+.ab2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);padding:0 0 clamp(70px,9vw,120px)}
+.ab2 p{font-size:18px;color:var(--mut);margin:16px 0 0}
+.plc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}.plc span{padding:9px 16px;border-radius:99px;background:var(--soft);font-size:16px}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}.mail b{font-size:20px}
+@media(max-width:820px){.abh,.ab2{grid-template-columns:minmax(0,1fr)}.abh .ph{aspect-ratio:4/3}}
+</style>
+<div class="w">
+<div class="abh"><div class="ph" data-r><img src="img/about.jpg" alt="A starry night sky over a mountain" loading="lazy"></div>
+<div><h1 data-r>Hi, I'm Jiya Gandhi.</h1>
+<p data-r>An Indian girl from Delhi with a soft spot for cold places. I work on my laptop when I have to and walk up hills when I can. The Himalaya is where I feel most like myself — the thinner the air, the clearer my head.</p>
+<p data-r>I travel solo because it makes me braver. I invite people along because the best moments are the ones someone else was there for too.</p></div></div>
+<div class="ab2">
+<div data-r><h2>Why the mountains</h2><p>Mountains don't care about your plans. Roads close, snow comes early, a landslide adds a day. I've learned more patience from a blocked road in Lahaul than from anything else in life. And every time, the reward at the top has been worth the wait.</p><p>I'm happiest at a homestay table at 4,000 metres, wrapped in a borrowed blanket, being asked for the third time if I've had enough to eat.</p></div>
+<div data-r><h2>How I travel</h2><p>Slow. Local buses and shared jeeps where I can, homestays over hotels, and at least one rest day for every three days of climbing. I carry a reusable bottle, a water filter, a small first-aid kit, and my own trash back down the hill.</p><p>As a woman travelling alone in India I plan carefully, share my location with family, and trust my gut. I'm always happy to share what's worked for me.</p></div>
+</div>
+<div data-r style="padding-bottom:clamp(80px,10vw,130px)"><h2>Places that have my heart</h2><div class="plc" id="plc"></div>
+<div class="mail"><b>hello@jiyagandhi.com</b><button class="btn ln" id="cpy" style="min-height:44px">Copy email</button><a href="#join" class="btn">Travel with me</a></div></div>
+</div>
+</section>
+
+<!-- ================= JOIN ================= -->
+<section class="page" id="p-join">
+<style>
+.jn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,80px);padding:clamp(120px,15vw,160px) 0 120px;align-items:start}
+.jn h1{font-size:clamp(42px,6.4vw,80px)}.jn>div>p{font-size:19px;color:var(--mut);margin:20px 0 0}
+.jform{background:var(--soft);border-radius:26px;padding:clamp(22px,4vw,40px)}
+.rq{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}.rq li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:start}
+.rq small{color:var(--mut)}.rq button{border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px}
+@media(max-width:900px){.jn{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="w jn">
+<div><h1 data-r>Come along?</h1><p data-r>Tell me a little about yourself and which trip you're eyeing. I read every note and reply personally before anything gets booked.</p><p data-r>Not sure yet? Pitch a place you've been dreaming about. Some of my best trips started as someone else's idea.</p>
+<h3 style="margin-top:44px">Your notes</h3><p class="small mut" style="margin:6px 0 0">What you've sent from this device.</p><ul class="rq" id="rql"></ul></div>
+<form class="jform" id="jf" novalidate data-r>
+<label class="fl"><span>Your name</span><input name="name" autocomplete="name" required></label>
+<label class="fl"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+<label class="fl"><span>Where you're from</span><input name="city" autocomplete="address-level2" placeholder="City"></label>
+<label class="fl"><span>Which trip?</span><select name="trip" id="jtrip"></select></label>
+<label class="fl"><span>A bit about you</span><textarea name="note" placeholder="How you like to travel, your trekking experience, anything I should know"></textarea></label>
+<p class="err" id="jerr" role="alert"></p><button class="btn">Send my note</button>
+</form>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:#10261c;color:#c7d8ce;padding:60px 0 30px}
+.fg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-start}
+.fg .logo{color:#fff;margin:0}.fg p{max-width:38ch;margin:12px 0 0}
+.fg nav{display:flex;flex-wrap:wrap;gap:18px}.fg a{text-decoration:none}.fg a:hover{color:#fff}
+.cr{border-top:1px solid #23402f;margin-top:40px;padding-top:20px;font-size:14px;color:#8fa99a}
+</style>
+<footer><div class="w"><div class="fg"><div><a href="#home" class="logo">Jiya Gandhi</a><p>Solo traveller from Delhi, happiest somewhere above 3,000 metres.</p></div>
+<nav aria-label="Footer"><a href="#trips">Trips 2027</a><a href="#journal">Journal</a><a href="#about">About me</a><a href="#join">Travel with me</a></nav></div>
+<p class="cr">© 2026 Jiya Gandhi · Photos from Unsplash, used under the Unsplash License.</p></div></footer>
+</div>
+
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;z-index:85;translate:-50% calc(100% + 40px);background:var(--grn2);color:#fff;padding:14px 22px;border-radius:99px;transition:translate .5s;max-width:calc(100% - 32px);text-align:center"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TOUCH=matchMedia('(hover: none)').matches;
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('jg_'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('jg_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=k=>`img/${k}.jpg`;
+const inr=n=>n.toLocaleString('en-IN');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function toast(t){const e=$('#toast');e.textContent=t;e.style.translate='-50% 0';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.translate='-50% calc(100% + 40px)',3200)}
+
+/* ---------------- Content ---------------- */
+const EXP=[
+{img:'x_kaza',alt:'Kaza village tucked between snowy peaks in Spiti',t:'Mornings in a Kaza kitchen',p:['My homestay amma, Dolma, had decided by day two that I was too thin. Breakfast was thukpa, then tsampa, then a lecture about wearing socks indoors.','The taps froze every night. We melted snow on the bukhari for washing, and the whole family gathered around that one stove until the sun hit the courtyard.']},
+{img:'x_lake',alt:'A still high-altitude lake ringed by mountains in Spiti',t:'A night beside the lake',p:['Nobody warns you how loud silence gets at 4,300 metres. I camped near the water with two Bengaluru boys I had met in a shared Sumo, and none of us spoke for the first hour.','Then the stars came out — so many that the sky looked dusty. We stayed up until our fingers stopped working.']},
+{img:'x_sheep',alt:'A herd of sheep and goats crossing a mountain road in Spiti',t:'Stopped by a thousand sheep',p:['Halfway to Langza, the road disappeared under a moving river of sheep and goats. The shepherd waved, lit a beedi and took his time.','Spiti runs on this clock. Prayer flags, gompa bells at dawn, people who will walk you to the next village just to make sure you get there.']},
+{img:'j_spiti',alt:'View over Nako village and the Spiti landscape',t:'The road from Nako to Tabo',p:['This stretch made me fall in love with travelling slow. Apricot trees at Nako, mud-brick monasteries at Tabo that are over a thousand years old, and a road carved straight into the cliff.','I took the local HRTC bus, and it was the best seat in Spiti.']}
+];
+const TRIPS=[
+{id:'ladakh',img:'t_ladakh',alt:'The blue waters of Pangong lake beneath barren mountains in Ladakh',name:'Ladakh, slowly',place:'Leh to Pangong Tso, Ladakh',when:'June 12 – 21, 2027',start:'2027-06-12',days:10,price:62000,size:6,left:3,level:'Moderate',
+blurb:'Ten days, three of them just to let our lungs catch up. Monasteries, Nubra’s dunes and a freezing night beside the bluest lake you will ever see.',
+plan:[['Days 1–3','Leh, no rushing','Acclimatise properly. Old town walks, Shanti Stupa at sunset, Thiksey at dawn prayers.'],['Days 4–5','Over Khardung La to Nubra','Hunder’s dunes, a night in Turtuk, apricot season if we are lucky.'],['Days 6–7','Pangong Tso','Shyok route to the lake, a cold camp and the clearest sky of the trip.'],['Days 8–10','Sham valley homestays','Easy walks between villages, then back to Leh and home.']]},
+{id:'kashmir',img:'t_kashmir',alt:'A meadow path leading towards mountains near Pahalgam, Kashmir',name:'Kashmir Great Lakes',place:'Sonamarg to Naranag, Kashmir',when:'August 6 – 14, 2027',start:'2027-08-06',days:9,price:38000,size:6,left:4,level:'Challenging',
+blurb:'The most beautiful trek I know of in India: alpine lakes one after another, meadows full of wildflowers and shepherd huts. Long days, huge rewards.',
+plan:[['Day 1','Srinagar','Meet up, a shikara on the Dal in the evening, kahwa and an early night.'],['Days 2–3','Sonamarg to Nichnai','Through birch forest and up into meadows.'],['Days 4–6','Vishansar, Gadsar, Satsar','The lake days. Gadsar pass is the big climb.'],['Days 7–9','Gangabal to Naranag','The twin lakes, then a steep knee-testing descent.']]},
+{id:'sikkim',img:'t_sikkim',alt:'Mountain range above a sea of clouds in the eastern Himalaya',name:'Goecha La with Kanchenjunga',place:'Yuksom, West Sikkim',when:'October 22 – 31, 2027',start:'2027-10-22',days:10,price:45000,size:5,left:2,level:'Challenging',
+blurb:'Rhododendron forest, yak trails and a sunrise view of the world’s third-highest peak. Post-monsoon skies in October are as clear as Sikkim gets.',
+plan:[['Days 1–2','Yuksom','Sikkim’s first capital. Permits, rest, momos.'],['Days 3–5','Sachen, Tshoka, Dzongri','Forest, then the Dzongri top sunrise.'],['Days 6–7','Thansing to Lamuney','Up the valley along the river.'],['Days 8–10','Goecha La view point','A 2am start for the sunrise, then the long walk back.']]},
+{id:'annapurna',img:'t_annapurna',alt:'A mountain valley with a stream on the way down from Annapurna Base Camp in Nepal',name:'Annapurna Base Camp',place:'Pokhara, Nepal',when:'April 9 – 20, 2027',start:'2027-04-09',days:12,price:58000,size:6,left:5,level:'Moderate',
+blurb:'Teahouse to teahouse into a ring of giants. No passport needed for us Indians, dal bhat power twice a day, and Machhapuchhre watching the whole way.',
+plan:[['Days 1–2','Pokhara','Lakeside, gear check, permits.'],['Days 3–6','Ghandruk to Chhomrong','Gurung villages and stone staircases.'],['Days 7–8','Machhapuchhre and Annapurna Base Camp','The sanctuary, sunrise at 4,130 m.'],['Days 9–12','Down to Jhinu hot springs','Soak the legs, then back to Pokhara.']]}
+].sort((a,b)=>a.start.localeCompare(b.start));
+const TM=Object.fromEntries(TRIPS.map(t=>[t.id,t]));
+const BLOGS=[
+{id:'spiti-winter',img:'j_spiti',alt:'View over Nako village in Spiti',place:'Spiti Valley, Himachal Pradesh',when:'January 2025',title:'Minus twenty in Spiti, and two strangers who became family',ex:'I went to Spiti in winter alone. I came back with Aarohi and Kunal, a frozen water bottle and the warmest memory of my life.',
+body:{exp:['The bus from Reckong Peo dropped me in Kaza at 4pm, when the sun had already slipped behind the ridge. I had three layers on and still couldn’t feel my toes. Winter Spiti is not a holiday — it’s an experiment in how little you need.','We walked to Key monastery in snow that squeaked underfoot, sat through morning prayers with novice monks who giggled at our breathing, and tried (and failed) to spot a snow leopard near Kibber with a local tracker.'],culture:['Spiti is Buddhist country. Every village has a gompa, every pass has its prayer flags, and nobody walks past a chorten without going around it clockwise. Losar preparations were starting while we were there; the women of our homestay were making khapse from dawn.','People here don’t say goodbye, they say “ju-le” for everything. By the end of the week, so did we.'],food:['Thukpa for lunch, thenthuk for dinner, butter tea whenever you sit down. Our homestay made sea-buckthorn juice from berries frozen solid in the storeroom. I have never been so grateful for a bowl of Maggi at a roadside dhaba in Losar.'],people:['Aarohi was a schoolteacher from Pune doing her first solo trip. Kunal was a photographer from Jaipur who carried two cameras and no gloves. We met in the same freezing room in Kaza, shared one bukhari for six nights, and still have a group chat called “Minus Twenty”.','On the last night our host’s grandfather sang an old Spitian song and made us sing something back. Kunal chose a Rajasthani folk song. Nobody understood anyone. Everybody cried.'],tip:['Go between late December and February only if you are ready for -20°C nights and roads that close without warning.','Book homestays that have a bukhari, carry a down jacket, and drink far more water than you think you need.'],fig:['x_kaza','Kaza village tucked under the peaks']}},
+{id:'meghalaya-roots',img:'j_meghalaya',alt:'The double-decker living root bridge at Nongriat, Meghalaya',place:'Nongriat, Meghalaya',when:'July 2024',title:'Thousands of steps down to a bridge that is still growing',ex:'Monsoon in the abode of the clouds, with a Shillong local named Ibapynshai who made me walk every one of those steps twice.',
+body:{exp:['Everyone told me not to go to Meghalaya in the monsoon. I went anyway. From Tyrna village the stairs drop into the jungle and just keep going, past waterfalls that didn’t exist the day before, across wobbly steel bridges over swollen rivers.','At the bottom is the double-decker root bridge in Nongriat: two bridges, one above the other, made from the roots of rubber trees guided across the stream by Khasi villagers over generations. It is still growing.'],culture:['The Khasi are matrilineal — family names pass through the mother and the youngest daughter inherits the home. Our host Kong Bah ran the house, the shop and, as far as I could tell, the village.','The root bridges themselves are a kind of inheritance. You plant and guide a tree knowing your grandchildren will be the ones to cross it.'],food:['Jadoh — red rice cooked with pork — at a roadside stall in Shillong, smoked pork with bamboo shoot, and tungrymbai (fermented soybean) that I am still not sure I liked. Vegetarians manage fine with rice, dal and endless fresh pineapple.'],people:['I met Ibapynshai at a café in Shillong. She was a college student who had grown up an hour from Nongriat and had never done the stairs in the rain. “If you’re crazy enough, I’ll come,” she said.','She laughed at me for most of the descent and carried my bag for the last two hundred steps up. We still send each other photos of every bridge we see.'],tip:['Carry a light rain jacket, quick-dry clothes and shoes with real grip. Leeches are part of the deal in July.','Stay a night in Nongriat rather than doing it as a day trip — the morning before the day-trippers arrive is magic.'],fig:['x_gangtok','A village clinging to a green hillside']}},
+{id:'north-sikkim',img:'j_sikkim',alt:'Gurudongmar lake beneath snow-covered mountains in North Sikkim',place:'North Sikkim',when:'May 2024',title:'Gurudongmar at 5,430 metres with a jeep full of strangers',ex:'Seven people in one jeep, one shared oxygen can, and a frozen lake that turned out to be holy to three different religions.',
+body:{exp:['North Sikkim needs a permit and a registered jeep, so I ended up sharing one with a family of four from Kolkata and a retired army officer travelling alone. We left Lachen at 4am in the dark.','At Gurudongmar the air is so thin that walking ten steps feels like a sprint. The lake was half frozen, turquoise at the edges, and absolutely still.'],culture:['The lake is sacred to Buddhists, Sikhs and Hindus alike, and you can feel it — people speak softly, leave khadas and prayer flags, and fill bottles of the water to take home.','Lachen and Lachung run on the Dzumsa, a traditional village council that still makes decisions together, from tourism rules to festival dates.'],food:['Thick noodle soup in a Lachen homestay, endless tea, and a churpi (dried yak cheese) that the officer handed out like sweets and that took me forty minutes to finish chewing.'],people:['Colonel Mehta, retired, 67, had served near this border and had come back just to see the lake without a uniform on. He told us stories the whole drive and shared his oxygen can with me when I got the headache.','The Kolkata family adopted me by the second day. Their youngest, Riya, made me promise to send her a photo from every lake I visit. I have kept that promise.'],tip:['Spend a night at Lachen before going to the lake, and don’t stay at the top longer than 30–40 minutes.','Indian citizens need a permit arranged through a registered operator in Gangtok — carry ID copies and passport photos.'],fig:['x_snowvillage','A snowy village with colourful roofs in North Sikkim']}},
+{id:'aru-kashmir',img:'j_kashmir',alt:'A stream running through a snowy field in Aru valley, Pahalgam',place:'Aru Valley, Kashmir',when:'February 2024',title:'Snow, kahwa and a family that wouldn’t let me pay',ex:'I planned four days in Pahalgam. I stayed nine, most of them in Aru valley with the Bhat family and a Delhi girl named Saba I met on the bus.',
+body:{exp:['Aru in February is a white valley with a frozen stream running through the middle and pine forest climbing up both sides. There is nothing to do, and that’s the point. We walked, built a terrible snowman, and walked some more.','One clear morning we snowshoed up towards the Kolahoi trail with a local guide until the snow got too deep and we just lay down in it.'],culture:['Kashmiri hospitality is something else. Guests are treated like a blessing. Every visit to a neighbour meant a samovar, a plate of bakarkhani and questions about my marriage plans.','I learned the word “mehmaan” the hard way — it means you are not allowed to wash a single dish.'],food:['Noon chai, the pink salty tea, with fresh girda bread every morning. Kahwa with almonds in the afternoon. And one unforgettable wazwan at a wedding we were invited to by our host’s cousin.'],people:['Saba was a lawyer from Delhi who had been planning a solo trip for five years. We met on the bus from Srinagar and shared a room by the first night.','Our host, Bhat sahab, refused our money on the last day. We left it in an envelope under his kangri. He called us an hour later, half scolding, half laughing.'],tip:['Winter roads to Aru can close after heavy snow; keep two buffer days.','Carry proper waterproof boots and layers — a kangri (fire pot) will be offered, and you should say yes.'],fig:['t_kashmir','A path through the meadows near Pahalgam']}},
+{id:'annapurna-teahouses',img:'j_nepal',alt:'A trekker climbing a snowy slope in the Annapurna region',place:'Annapurna, Nepal',when:'November 2023',title:'Dal bhat power, 24 hour: my first big trek',ex:'My first proper Himalayan trek, with two trekkers I met at a Pokhara hostel — a nurse from Kerala and a cyclist from Vietnam.',
+body:{exp:['Annapurna Base Camp was the trip that turned me from someone who likes mountains into a mountain person. Stone staircases for days, villages where every house is a teahouse, and the first time I watched sunrise hit a 7,000-metre peak.','The day we walked into the sanctuary, clouds parted just long enough to show us the whole ring of mountains, then closed again as if nothing had happened.'],culture:['The Gurung villages of Ghandruk and Chhomrong are proud, tidy and full of stories of Gurkha soldiers. Every teahouse has a photo wall of sons and grandsons in uniform.','On the trail, everyone says namaste to everyone. By day three I was saying it to the mules.'],food:['Dal bhat, twice a day, with unlimited refills — hence the slogan on every t-shirt in Pokhara. Apple pie in Chhomrong. Ginger lemon honey tea at every single stop.'],people:['Anju was a nurse from Kochi who checked everyone’s oxygen levels at dinner whether they asked or not. Minh had cycled from Hanoi and walked like he had lungs made of steel.','We split up after Pokhara, but Anju and I did Kedarkantha together the next winter, and Minh still sends us voice notes from wherever he’s pedalling.'],tip:['Indian citizens don’t need a visa for Nepal — carry your passport or voter ID. You still need ACAP and TIMS permits.','October–November and March–April have the clearest skies.'],fig:['t_annapurna','The valley on the walk down from base camp']}}
+];
+const BM=Object.fromEntries(BLOGS.map(b=>[b.id,b]));
+const TRAIL=['hero','t_ladakh','x_lake','j_meghalaya','t_sikkim','x_kaza','j_sikkim','t_kashmir','x_sheep','j_kashmir','t_annapurna','x_thangu','j_nepal','j_spiti','x_snowvillage'];
+
+/* ---------------- Reveal ---------------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+const reveal=r=>$$('[data-r]:not(.in)',r).forEach(e=>io.observe(e));
+
+/* ---------------- Templates ---------------- */
+const blogRow=(b,cls='')=>`<a class="jrow ${cls}" href="#blog-${b.id}" data-r><div class="jim"><img src="${I(b.img)}" alt="${b.alt}" loading="lazy"></div><div><p class="pl">${b.place} · ${b.when}</p><h3>${b.title}</h3><p>${b.ex}</p><span class="more">Read more</span></div></a>`;
+const seatTxt=t=>`${t.left} of ${t.size} seats open`;
+
+/* ---------------- Home ---------------- */
+function buildHome(){
+$('#exst').innerHTML=EXP.map((e,i)=>`<img src="${I(e.img)}" alt="${e.alt}" class="${i?'':'on'}" loading="lazy">`).join('');
+$('#exl').innerHTML=EXP.map((e,i)=>`<div data-i="${i}" class="${i?'':'on'}"><div class="mob"><img src="${I(e.img)}" alt="${e.alt}" loading="lazy"></div><h3>${e.t}</h3>${e.p.map(p=>`<p>${p}</p>`).join('')}</div>`).join('');
+$('#sxl').innerHTML=TRIPS.map(t=>`<div class="sx"><div class="sx-st"><div class="sx-im"><img src="${I(t.img)}" alt="${t.alt}" loading="lazy"></div><p class="sx-cap">${t.name}<span>${t.when}</span></p><div class="sx-tx"><h3>${t.name}</h3><p class="dt">${t.when} · ${t.days} days · ${seatTxt(t)}</p><p>${t.blurb}</p><a class="btn" href="#trip-${t.id}">See the plan</a></div></div></div>`).join('');
+$('#hj').innerHTML=BLOGS.slice(0,3).map(b=>blogRow(b)).join('');
+const eo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;$$('#exl>div').forEach((d,k)=>d.classList.toggle('on',k===i));$$('#exst img').forEach((m,k)=>m.classList.toggle('on',k===i))}}),{rootMargin:'-45% 0px -45% 0px'});
+$$('#exl>div').forEach(d=>eo.observe(d));
+$('#plc').innerHTML=['Spiti','Ladakh','Kashmir','Sikkim','Meghalaya','Uttarakhand','Himachal','Arunachal','Nepal','Bhutan'].map(c=>`<span>${c}</span>`).join('');
+$('#jtrip').innerHTML=TRIPS.map(t=>`<option value="${t.id}">${t.name} · ${t.when}</option>`).join('')+'<option value="pitch">I want to pitch a trip</option>';}
+
+/* seats: card → full screen on scroll */
+function seats(){const mob=innerWidth<700;$$('.sx').forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+const p=clamp(-r.top/(r.height-innerHeight));const e=RM?1:1-Math.pow(1-clamp(p/.55),3);
+const im=$('.sx-im',s),ix=mob?(1-e)*9:(1-e)*31,iy=mob?(1-e)*20:(1-e)*20;
+im.style.clipPath=`inset(${iy}% ${ix}% ${iy+ (mob?6:6)*(1-e)}% ${ix}% round ${(1-e)*24}px)`;im.style.setProperty('--o',e);
+$('img',im).style.transform=`scale(${1.15-.15*e})`;$('.sx-cap',s).style.opacity=1-e*2.2;
+const t=clamp((p-.42)/.2),tx=$('.sx-tx',s);tx.style.opacity=t;tx.style.transform=`translateY(${(1-t)*30}px)`;tx.style.pointerEvents=t>.5?'auto':'none'})}
+
+/* ---------------- Trips ---------------- */
+function renderTrips(){$('#tl').innerHTML=TRIPS.map(t=>`<a class="tr" href="#trip-${t.id}" data-r><div class="tri"><img src="${I(t.img)}" alt="${t.alt}" loading="lazy"></div><div><p class="dt">${t.when}</p><h2>${t.name}</h2><p>${t.place} · ${t.days} days · ${t.level}</p><p>${t.blurb}</p><div class="seats"><i><b style="width:${(t.size-t.left)/t.size*100}%"></b></i>${seatTxt(t)}</div><span class="more">See the plan</span></div></a>`).join('')}
+function renderTrip(id){const t=TM[id];if(!t){location.hash='trips';return}
+$('#tdet').innerHTML=`<div class="tdh"><img src="${I(t.img)}" alt="${t.alt}"><div class="w"><h1>${t.name}</h1><p>${t.place} · ${t.when}</p></div></div>
+<div class="w tdg"><div><p class="lead">${t.blurb}</p>
+<div class="facts"><div><span>Dates</span><b>${t.when}</b></div><div><span>Length</span><b>${t.days} days</b></div><div><span>Shared cost, per person</span><b>about ₹${inr(t.price)}</b></div><div><span>Difficulty</span><b>${t.level}</b></div></div>
+<h2 style="font-size:32px">The plan</h2><ol class="plan">${t.plan.map(([a,b,c])=>`<li data-r><small>${a}</small><h3>${b}</h3><p>${c}</p></li>`).join('')}</ol>
+<h2 style="font-size:32px">Who I'd love to travel with</h2><p class="mut" style="font-size:18px">Someone who is fit enough for long days at altitude, patient when plans change, and happy with simple homestay food. You don't need to be an expert trekker — just honest about your experience.</p></div>
+<aside class="ask" id="ask"><h3>Ask for a seat</h3><p class="mut small" style="margin:0 0 18px">${seatTxt(t)}. Nothing is booked or paid until we've talked.</p>
+<form id="af" novalidate><label class="fl"><span>Your name</span><input name="name" autocomplete="name" required value="${esc(store.get('me',{}).name)}"></label><label class="fl"><span>Email</span><input name="email" type="email" autocomplete="email" required value="${esc(store.get('me',{}).email)}"></label><label class="fl"><span>Your trekking experience</span><textarea name="note" placeholder="Treks you've done, highest altitude, anything I should know"></textarea></label><p class="err" id="aerr" role="alert"></p><button class="btn" style="width:100%">Send request</button></form></aside></div>`;
+$('#af').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),n=f.get('name').trim(),em=f.get('email').trim();if(!n||!/^\S+@\S+\.\S+$/.test(em)){$('#aerr').textContent='Add your name and a valid email.';return}store.set('me',{name:n,email:em});addNote(`Seat request: ${t.name}`,t.when);$('#af').outerHTML=`<p class="ok">Thanks, ${esc(n.split(' ')[0])}! Your request is saved. You'll find it under “Travel with me”.</p>`})}
+
+/* ---------------- Journal ---------------- */
+function renderJournal(){$('#jl').innerHTML=BLOGS.map(b=>blogRow(b)).join('');
+const W=$('#wl');W.querySelectorAll('.pol,.wt').forEach(n=>n.remove());
+const pos=innerWidth<=700?[[4,6,-6],[54,2,5],[6,36,4],[52,40,-5],[28,66,3]]:[[2,8,-7],[21,22,5],[41,6,-3],[61,20,6],[80,5,-5]];
+BLOGS.forEach((b,i)=>{const a=document.createElement('a');a.className='pol';a.href='#blog-'+b.id;a.style.left=pos[i][0]+'%';a.style.top=pos[i][1]+'%';a.style.setProperty('--r',pos[i][2]+'deg');a.innerHTML=`<img src="${I(b.img)}" alt="${b.alt}" loading="lazy"><span>${b.place.split(',')[0]}</span>`;W.append(a)});
+[['a journey woven','big'],['thread by thread, place by place','s',8,64],['every knot, someone I met on the way','s',70,60],['the strings keep going','s',44,74]].forEach(([t,c,l,tp])=>{const p=document.createElement('p');p.className='wt '+c;p.textContent=t;if(l!==undefined){p.style.left=l+'%';p.style.top=tp+'%'}W.append(p)});
+requestAnimationFrame(()=>{drawPath();drawThread()})}
+let JP={len:0,pts:[]};
+function drawPath(){const jw=$('#jw');if(!jw||!$('#p-journal').classList.contains('on'))return;const box=jw.getBoundingClientRect(),w=box.width,mob=innerWidth<=760;
+const rows=$$('#jl .jrow');if(!rows.length)return;
+const pts=[[w/2,0]];rows.forEach((r,i)=>{const im=$('.jim',r).getBoundingClientRect();const y=im.top-box.top+im.height/2;
+let x;if(mob)x=i%2?w-6:6;else{const left=im.left-box.left<w/2;x=left?im.right-box.left+18:im.left-box.left-18}pts.push([x,y])});
+const last=rows[rows.length-1].getBoundingClientRect();pts.push([w/2,last.bottom-box.top+50]);
+let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],my=(e-b)/2,sw=(i%2?1:-1)*Math.min(160,w*.18);d+=` C${a+sw} ${b+my} ${c-sw} ${e-my} ${c} ${e}`}
+$('#jdot').setAttribute('d',d);$('#jmp').setAttribute('d',d);const len=$('#jdot').getTotalLength();$('#jmp').style.strokeDasharray=len;JP={len,pts,h:box.height};
+$('#jpins').innerHTML=pts.slice(1,-1).map(p=>`<circle class="pin" cx="${p[0]}" cy="${p[1]}" r="8"/>`).join('');jscroll()}
+function jscroll(){if(!JP.len||!$('#p-journal').classList.contains('on'))return;const box=$('#jw').getBoundingClientRect();const ty=innerHeight*.55-box.top;const path=$('#jdot');
+let lo=0,hi=JP.len;for(let k=0;k<22;k++){const m=(lo+hi)/2;path.getPointAtLength(m).y<ty?lo=m:hi=m}const L=RM?JP.len:lo;
+$('#jmp').style.strokeDashoffset=JP.len-L;const p=path.getPointAtLength(L),q=path.getPointAtLength(Math.min(JP.len,L+2));const ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+$('#jplane').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${ang})`);$('#jplane').style.opacity=L>2&&L<JP.len-2?1:.0;
+$$('#jpins .pin').forEach((c,i)=>c.classList.toggle('on',+c.getAttribute('cy')<=p.y+1))}
+function drawThread(){const W=$('#wl');if(!W||!$('#p-journal').classList.contains('on'))return;const b=W.getBoundingClientRect();
+const pins=$$('.pol',W).map(p=>{const r=p.getBoundingClientRect();return[r.left-b.left+r.width/2,r.top-b.top+2]});
+const order=innerWidth<=700?[0,1,2,3,4].sort((x,y)=>pins[x][1]-pins[y][1]):[0,1,2,3,4];
+let s='',bulbs='';const P=order.map(i=>pins[i]);const ends=[[-40,P[0][1]-30],...P,[b.width+40,P[P.length-1][1]-20]];
+for(let i=1;i<ends.length;i++){const[a,c]=ends[i-1],[e,f]=ends[i],sag=Math.max(40,Math.abs(e-a)*.22);const cx=(a+e)/2,cy=Math.max(c,f)+Math.min(sag,34);
+s+=`<path d="M${a} ${c} Q${cx} ${cy} ${e} ${f}" fill="none" stroke="#c0392b" stroke-width="2.2"/>`;
+for(let k=1;k<6;k++){const t=k/6,x=(1-t)*(1-t)*a+2*(1-t)*t*cx+t*t*e,y=(1-t)*(1-t)*c+2*(1-t)*t*cy+t*t*f;bulbs+=`<g class="bulb" style="animation-delay:${((i*6+k)%7)*.35}s"><circle cx="${x}" cy="${y+6}" r="14" fill="url(#glow)"/><circle cx="${x}" cy="${y+6}" r="3.6" fill="#fff3c4"/></g>`}}
+$('#wth').innerHTML=s+bulbs}
+
+/* ---------------- Blog ---------------- */
+function renderBlog(id){const b=BM[id];if(!b){location.hash='journal';return}const B=b.body,i=BLOGS.indexOf(b),nx=BLOGS[(i+1)%BLOGS.length];
+const sec=(h,arr)=>`<h2>${h}</h2>`+arr.map(p=>`<p>${p}</p>`).join('');
+$('#bdet').innerHTML=`<div class="bh"><img src="${I(b.img)}" alt="${b.alt}"><div class="w"><h1>${b.title}</h1><p>${b.place} · ${b.when}</p></div></div>
+<article class="art"><a href="#journal" class="back">← Back to the journal</a><p style="font-size:22px;line-height:1.6">${b.ex}</p>
+${sec('The experience',B.exp)}<figure><img src="${I(B.fig[0])}" alt="${B.fig[1]}" loading="lazy"><figcaption>${B.fig[1]}</figcaption></figure>
+${sec('The culture',B.culture)}${sec('The food',B.food)}${sec('The people who made it',B.people)}
+<h2>If you go</h2><div class="tip">${B.tip.map(p=>`<p>${p}</p>`).join('')}</div>
+<div class="nextb"><a href="#journal" class="btn ln">All stories</a><a href="#blog-${nx.id}" class="more" style="align-self:center">Next: ${nx.title}</a></div></article>`}
+
+/* ---------------- Notes (local) ---------------- */
+const notes=()=>store.get('notes',[]);
+function addNote(t,d){const a=notes();a.unshift({t,d,at:new Date().toLocaleDateString()});store.set('notes',a);renderNotes()}
+function renderNotes(){const a=notes();$('#rql').innerHTML=a.length?a.map((n,i)=>`<li><div><b>${esc(n.t)}</b><br><small>${esc(n.d)} · ${esc(n.at)}</small></div><button data-rm="${i}">Remove</button></li>`).join(''):'<li class="mut">Nothing yet.</li>'}
+$('#jf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),n=f.get('name').trim(),em=f.get('email').trim();if(!n||!/^\S+@\S+\.\S+$/.test(em)){$('#jerr').textContent='Add your name and a valid email.';return}
+$('#jerr').textContent='';store.set('me',{name:n,email:em});const tr=f.get('trip');addNote(tr==='pitch'?'Trip pitch':`Interested: ${TM[tr].name}`,(f.get('note')||'').trim()||'No note');e.target.reset();toast(`Thanks, ${n.split(' ')[0]} — your note is saved`)});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){const a=notes();a.splice(+r.dataset.rm,1);store.set('notes',a);renderNotes()}});
+$('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText('hello@jiyagandhi.com');toast('Email copied')}catch(e){toast('Copy blocked — the address is hello@jiyagandhi.com')}};
+
+/* ---------------- Hero image trail ---------------- */
+(()=>{const hero=$('#hero'),tr=$('#trail');let lx=-999,ly=-999,i=0,z=1;
+function spawn(x,y){const im=new Image();im.src=I(TRAIL[i++%TRAIL.length]);im.alt='';im.style.left=x+'px';im.style.top=y+'px';im.style.zIndex=z++;tr.append(im);
+const rot=(Math.random()-.5)*14;if(RM){setTimeout(()=>im.remove(),900);return}
+im.animate([{transform:`scale(.4) rotate(${rot*2}deg)`,opacity:0},{transform:`scale(1) rotate(${rot}deg)`,opacity:1,offset:.22},{transform:`scale(1) rotate(${rot}deg)`,opacity:1,offset:.62},{transform:`translateY(60px) scale(.7) rotate(${rot}deg)`,opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>im.remove();
+while(tr.children.length>12)tr.firstChild.remove()}
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=hero.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(Math.hypot(x-lx,y-ly)>95){lx=x;ly=y;spawn(x,y)}});
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const b=hero.getBoundingClientRect();spawn(e.clientX-b.left,e.clientY-b.top)});
+if(TOUCH){$('#hint').textContent='Tap the mountains';setInterval(()=>{if(curPage!=='home'||document.hidden||scrollY>innerHeight*.8)return;const b=hero.getBoundingClientRect();spawn(b.width*(.15+Math.random()*.7),b.height*(.62+Math.random()*.22))},1300)}})();
+
+/* ---------------- Scroll / resize ---------------- */
+function onScroll(){const y=scrollY;$('#nav').classList.toggle('solid',!(curPage==='home'||curPage==='trip'||curPage==='blog')||y>innerHeight*.7||$('#menu').classList.contains('open'));
+if(curPage==='home')seats();if(curPage==='journal')jscroll()}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(curPage==='journal'){renderJournal()}onScroll()},150)});
+addEventListener('load',()=>{if(curPage==='journal'){drawPath();drawThread()}});
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&curPage==='journal'){clearTimeout(rz);rz=setTimeout(()=>{drawPath();drawThread()},120)}},true);
+
+/* ---------------- Menu ---------------- */
+function setMenu(o){$('#menu').classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o);onScroll()}
+$('#burger').onclick=()=>setMenu(!$('#menu').classList.contains('open'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* ---------------- Router (instant, no transitions) ---------------- */
+let curPage=null;
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';let name=h,arg;
+if(h.startsWith('trip-')){name='trip';arg=h.slice(5)}else if(h.startsWith('blog-')){name='blog';arg=h.slice(5)}
+if(!['home','trips','trip','journal','blog','about','join'].includes(name))name='home';
+$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));curPage=name;
+$$('#nav nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+({trip:'trips',blog:'journal'}[name]||name)));
+document.body.classList.toggle('plane',name==='journal'&&!TOUCH);
+if(name==='trips')renderTrips();if(name==='trip')renderTrip(arg);if(name==='blog')renderBlog(arg);if(name==='join')renderNotes();
+scrollTo(0,0);if(name==='journal')renderJournal();reveal($('#p-'+name));onScroll();
+document.title=name==='home'?'Jiya Gandhi — solo in the mountains':(name==='trip'?TM[arg]?.name:name==='blog'?BM[arg]?.title:$('#p-'+name+' h1')?.textContent)+' · Jiya Gandhi'}
+addEventListener('hashchange',route);
+
+/* ---------------- Intro: revolving Earth, zoom into the Himalaya ---------------- */
+function intro(done){const T=window.THREE,box=$('#intro');let finished=false;const finish=()=>{if(finished)return;finished=true;box.classList.add('out');$('#site').classList.add('zoom');setTimeout(()=>box.remove(),1200);done()};
+if(!T||RM){finish();return}
+let R;try{R=new T.WebGLRenderer({canvas:$('#eg'),antialias:true,alpha:true})}catch(e){finish();return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.01,100);cam.position.z=5.2;
+const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<700?6.6:5.2;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+sc.add(new T.AmbientLight(0xffffff,.55));const sun=new T.DirectionalLight(0xffffff,1.05);sun.position.set(-3,1.5,4);sc.add(sun);
+const L=new T.TextureLoader();const g=new T.Group();sc.add(g);
+const earth=new T.Mesh(new T.SphereGeometry(1,64,64),new T.MeshPhongMaterial({shininess:12}));g.add(earth);
+const clouds=new T.Mesh(new T.SphereGeometry(1.012,64,64),new T.MeshPhongMaterial({transparent:true,opacity:.55,depthWrite:false}));g.add(clouds);
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,62,128,128,128);gr.addColorStop(0,'rgba(120,190,255,.55)');gr.addColorStop(.5,'rgba(120,190,255,.15)');gr.addColorStop(1,'rgba(120,190,255,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));sp.scale.setScalar(2.9);sp.renderOrder=-1;sc.add(sp)}
+{const N=900,p=new Float32Array(N*3);for(let i=0;i<N*3;i++)p[i]=(Math.random()-.5)*60;const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(p,3));const st=new T.Points(sg,new T.PointsMaterial({color:0xffffff,size:.06,transparent:true,opacity:.7}));st.position.z=-20;sc.add(st)}
+g.rotation.x=.25;let loaded=0,t0=performance.now(),phase=0,pz=0,rotY=0;
+const ok=()=>{if(++loaded===2)t0=performance.now()};
+earth.material.map=L.load('img/earth_atmos_2048.jpg',()=>{earth.material.needsUpdate=true;ok()},undefined,finish);
+clouds.material.map=L.load('img/earth_clouds_1024.png',()=>{clouds.material.needsUpdate=true;ok()},undefined,()=>ok());
+// target: Himalaya ~ lat 31, lon 79 facing camera. Sphere UV: lon L faces +z when rotY = -(L+90)deg
+const TY=-(79+90)*Math.PI/180,TX=31*Math.PI/180;
+setTimeout(()=>{if(loaded<2)finish()},9000);
+(function loop(now){if(finished&&phase===3)return;requestAnimationFrame(loop);const el=(now-t0)/1000;
+if(loaded<2){g.rotation.y+=.004;R.render(sc,cam);return}
+if(phase===0){g.rotation.y+=.012;if(el>2.2){phase=1;t0=now;rotY=g.rotation.y;const tgt=TY+Math.ceil((rotY-TY)/(Math.PI*2))*Math.PI*2+Math.PI*2;g.userData.tgt=tgt}}
+else if(phase===1){const k=clamp(el/1.6),e=1-Math.pow(1-k,3);g.rotation.y=rotY+(g.userData.tgt-rotY)*e;g.rotation.x=.25+(TX-.25)*e;if(k>=1){phase=2;t0=now;pz=cam.position.z}}
+else if(phase===2){const k=clamp(el/1.5),e=k*k*k;cam.position.z=pz+(1.08-pz)*e;if(k>.55&&!finished)finish();if(k>=1)phase=3}
+clouds.rotation.y+=.0006;R.render(sc,cam)})(performance.now());}
+
+/* ---------------- Boot ---------------- */
+buildHome();route();intro(()=>{});
+}
+</script>
+</body>
+</html>
