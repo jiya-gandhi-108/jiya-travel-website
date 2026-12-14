@@ -295,31 +295,7 @@ border:1px solid rgba(255,255,255,.7);border-right:0;box-shadow:inset 1px 1px 0 
 .tag{position:absolute;right:0;bottom:0;width:170px;background:#f0e0c2;border-radius:8px 8px 8px 30px;padding:18px 16px 14px 26px;font:700 13px/1.4 "Courier New",monospace;color:#5d4c38;box-shadow:0 12px 26px rgba(80,60,30,.16);transform:rotate(4deg)}
 .tag::before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 2px #c9b18a}
 .tag b{display:block;font:700 22px/1.1 Arial,sans-serif;color:#2b241b;margin-bottom:4px}
-.jx{position:relative}
-.jx .jnum{position:absolute;top:-70px;font:italic 400 clamp(90px,11vw,170px)/1 Georgia,serif;color:rgba(139,106,68,.13);pointer-events:none;z-index:-1}
-.jl .jrow:nth-child(odd) .jnum{left:-10px}.jl .jrow:nth-child(even) .jnum{right:-10px}
-.jx .jim{position:relative;overflow:visible;border-radius:0;aspect-ratio:auto}
-.jx .jim>img{border-radius:20px;aspect-ratio:3/2;box-shadow:0 26px 60px rgba(80,60,30,.2)}
-.jx .jpz{position:absolute;width:38%;bottom:-34px;background:#fff;padding:7px 7px 0;box-shadow:0 16px 34px rgba(80,60,30,.24);transform:rotate(var(--r));transition:transform .5s}
-.jx .jpz img{width:100%;aspect-ratio:1/1;object-fit:cover}.jx .jpz span{display:block;font:italic 13px/1.2 Georgia,serif;color:#6b5a44;text-align:center;padding:8px 4px 9px}
-.jl .jrow:nth-child(odd) .jpz{left:-26px;--r:-6deg}.jl .jrow:nth-child(even) .jpz{right:-26px;--r:5deg}
-.jx:hover .jpz{transform:rotate(0) translateY(-6px)}
-.jx .jst{position:absolute;top:-22px;width:112px;height:112px;border-radius:50%;border:2.5px solid #c8372d;outline:1.5px dashed #c8372d;outline-offset:-9px;display:grid;place-items:center;text-align:center;font:700 10px/1.3 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c8372d;transform:rotate(-14deg);background:rgba(255,248,236,.7);mix-blend-mode:multiply}
-.jx .jst b{display:block;font-size:13px}
-.jl .jrow:nth-child(odd) .jst{right:-30px}.jl .jrow:nth-child(even) .jst{left:-30px}
-.jrail{position:fixed;top:50%;translate:0 -50%;z-index:5;width:120px;opacity:0;pointer-events:none;transition:opacity .5s}
-.jrail.on{opacity:1;pointer-events:auto}
-.jrl{left:max(14px,calc((100vw - 1240px)/2 - 120px))}.jrr{right:max(14px,calc((100vw - 1240px)/2 - 110px));width:90px}
-.jrl ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid rgba(139,106,68,.2);display:grid;gap:14px}
-.jrl li a{display:block;text-decoration:none;font-size:12.5px;line-height:1.25;color:#8a7a66;transition:color .3s,transform .3s;position:relative}
-.jrl li a::before{content:"";position:absolute;left:-21px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--cream);border:2px solid #c9b18a;transition:background .3s,border-color .3s}
-.jrl li a i{display:block;font:italic 18px/1 Georgia,serif;color:rgba(139,106,68,.5)}
-.jrl li.on a{color:#2b241b;transform:translateX(4px)}.jrl li.on a::before{background:#c8372d;border-color:#c8372d}.jrl li.on a i{color:#c8372d}
-.jrr .bar{position:relative;height:300px;width:2px;margin:0 auto;background:repeating-linear-gradient(#c9b18a 0 6px,transparent 6px 12px)}
-.jrr .bar svg{position:absolute;left:50%;top:var(--p,0%);width:34px;height:24px;translate:-50% -50%;transition:top .2s}
-.jrr small{display:block;text-align:center;font:700 11px/1.3 Arial;letter-spacing:.14em;text-transform:uppercase;color:#8a7a66;margin:10px 0}
-@media(max-width:1399px){.jrail{display:none}}
-@media(max-width:900px){.jhd{grid-template-columns:minmax(0,1fr)}.stamps{height:210px}.stp{font-size:9.5px}.stp b{font-size:14px}.stp.c{width:100px;height:100px}.stp.r{padding:9px 11px}.tag{width:132px;padding:11px 10px 10px 22px;font-size:11px;bottom:-6px}.tag b{font-size:16px}.jx .jst{width:86px;height:86px;font-size:8.5px}.jx .jpz{width:34%}.jx .jnum{top:-50px}}
+@media(max-width:900px){.jhd{grid-template-columns:minmax(0,1fr)}.stamps{height:210px}.stp{font-size:9.5px}.stp b{font-size:14px}.stp.c{width:100px;height:100px}.stp.r{padding:9px 11px}.tag{width:132px;padding:11px 10px 10px 22px;font-size:11px;bottom:-6px}.tag b{font-size:16px}}
 .jw{position:relative;padding:40px 0 60px}
 #jsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .jl{display:grid;gap:clamp(90px,12vw,160px);position:relative;z-index:1}
@@ -329,7 +305,7 @@ border:1px solid rgba(255,255,255,.7);border-right:0;box-shadow:inset 1px 1px 0 
 </style>
 <div class="w"><div class="jhd"><header class="ph1"><h1 data-r>Journal</h1><p data-r>Places I've already walked through, and the people who walked with me. Follow the plane, it's flown this route before.</p></header><div class="stamps" id="jstamps" aria-hidden="true" data-r></div></div>
 <div class="jw" id="jw"><svg id="jsvg" aria-hidden="true"><defs><mask id="jm" maskUnits="userSpaceOnUse"><path id="jmp" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs><path id="jdot" fill="none" style="stroke:var(--grn)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 13" mask="url(#jm)"/><g id="jpins"></g></svg>
-<div class="jl" id="jl"></div><nav class="jrail jrl" id="jrl" aria-label="Stories on this page"><ol></ol></nav><div class="jrail jrr" id="jrr" aria-hidden="true"><small>Start</small><div class="bar"><svg viewBox="0 0 120 84"><path d="M18 74 L116 40 L50 52 Z" fill="#a98256"/><path d="M4 8 L116 40 L46 46 Z" fill="#e6cfa8" stroke="#6e5232" stroke-width="2"/></svg></div><small>The end</small></div><div id="jplane" aria-hidden="true"><svg viewBox="0 0 120 84"><defs><filter id="ptex" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 .4  0 0 0 0 .36  0 0 0 0 .3  0 0 0 .22 0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
+<div class="jl" id="jl"></div><div id="jplane" aria-hidden="true"><svg viewBox="0 0 120 84"><defs><filter id="ptex" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 .4  0 0 0 0 .36  0 0 0 0 .3  0 0 0 .22 0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
 <linearGradient id="pw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6cfa8"/><stop offset="1" stop-color="#c9a472"/></linearGradient><linearGradient id="pw2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a98256"/><stop offset="1" stop-color="#d4b789"/></linearGradient></defs>
 <g filter="url(#ptex)" stroke="#6e5232" stroke-width=".9" stroke-linejoin="round"><path d="M18 74 L116 40 L50 52 Z" fill="url(#pw2)"/><path d="M50 52 L116 40 L40 62 Z" fill="#8f6c45"/><path d="M4 8 L116 40 L46 46 Z" fill="url(#pw1)"/><path d="M46 46 L116 40" stroke="#7a5b38"/><path d="M14 16 L46 46" stroke="#b8956a" stroke-width=".6"/></g></svg></div></div>
 </div>
@@ -713,9 +689,9 @@ $('#tdet').innerHTML=`<div class="tdh"><img src="${I(t.img,1920)}" alt="${t.alt}
 $('#af').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),n=f.get('name').trim(),em=f.get('email').trim();if(!n||!/^\S+@\S+\.\S+$/.test(em)){$('#aerr').textContent='Add your name and a valid email.';return}store.set('me',{name:n,email:em});addNote(`Seat request: ${t.name}`,t.when);$('#af').outerHTML=`<p class="ok">Thanks, ${esc(n.split(' ')[0])}! Your request is saved. You'll find it under “Travel with me”.</p>`})}
 
 /* ---------------- Journal ---------------- */
-function renderJournal(){$('#jl').innerHTML=BLOGS.map((b,i)=>{const x=(BX[b.id]||[])[0];const sp=b.place.split(',')[0];return blogRow(b,'jx').replace('<div class="jim">',`<span class="jnum" aria-hidden="true">0${i+1}</span><div class="jim">`).replace(/(<img[^>]+>)<\/div>/,`$1${x?`<figure class="jpz"><img src="${I(x[0],400)}" alt="" loading="lazy"><span>${x[1].replace(/^Me, /,'Me, ')}</span></figure>`:''}<span class="jst" aria-hidden="true"><span>${sp}<b>${b.when.split(' ')[0].slice(0,3)} ${b.when.split(' ')[1]}</b>✦</span></span></div>`)}).join('');
+function renderJournal(){$('#jl').innerHTML=BLOGS.map(b=>blogRow(b)).join('');
 $('#jstamps').innerHTML=[['c','#c8372d',-12,'4%','8%'],['r','#2f6b8f',6,'34%','42%'],['c','#2f7a57',10,'52%','0%'],['r','#8b6a44',-5,'8%','58%']].map(([k,c,r,l,t],i)=>{const b=BLOGS[i];return b?`<div class="stp ${k}" style="--c:${c};--r:${r}deg;left:${l};top:${t}"><span>${b.place.split(',').pop().trim()}<b>${b.place.split(',')[0].replace(' Valley','')}</b>${b.when}</span></div>`:''}).join('')+`<div class="tag"><b>${BLOGS.length} stories</b>${BLOGS[BLOGS.length-1].when.split(' ')[1]} to ${BLOGS[0].when.split(' ')[1]}<br>Delhi, and back again</div>`;
-$('#jrl ol').innerHTML=BLOGS.map((b,i)=>`<li><a href="#blog-${b.id}"><i>0${i+1}</i>${b.place.split(',')[0]}</a></li>`).join('');requestAnimationFrame(()=>{drawPath();buildRoutes()})}
+requestAnimationFrame(()=>{drawPath();buildRoutes()})}
 let JP={len:0,pts:[]};
 function drawPath(){const jw=$('#jw');if(!jw||!$('#p-journal').classList.contains('on'))return;const box=jw.getBoundingClientRect(),w=box.width,mob=innerWidth<=760;
 const rows=$$('#jl .jrow');if(!rows.length)return;
@@ -726,9 +702,7 @@ const last=rows[rows.length-1].getBoundingClientRect();if(!mob)pts.push([rows.le
 let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],my=(e-b)*.55;d+=` C${a} ${b+my} ${c} ${e-my} ${c} ${e}`}
 $('#jdot').setAttribute('d',d);$('#jmp').setAttribute('d',d);const len=$('#jdot').getTotalLength();$('#jmp').style.strokeDasharray=len;JP={len,pts,h:box.height};
 $('#jpins').innerHTML=pins.map(p=>`<circle class="pin" cx="${p[0]}" cy="${p[1]}" r="7"/>`).join('');jscroll()}
-function jrails(){const jw=$('#jw');if(!jw)return;const r=jw.getBoundingClientRect(),on=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;$$('.jrail').forEach(e=>e.classList.toggle('on',on));
-const p=clamp((innerHeight*.5-r.top)/r.height);$('#jrr .bar').style.setProperty('--p',p*100+'%');let k=0;$$('#jl .jrow').forEach((row,i)=>{if(row.getBoundingClientRect().top<innerHeight*.55)k=i});$$('#jrl li').forEach((li,i)=>li.classList.toggle('on',i===k))}
-function jscroll(){if(!JP.len||!$('#p-journal').classList.contains('on'))return;jrails();const box=$('#jw').getBoundingClientRect();const ty=innerHeight*.55-box.top;const path=$('#jdot');
+function jscroll(){if(!JP.len||!$('#p-journal').classList.contains('on'))return;const box=$('#jw').getBoundingClientRect();const ty=innerHeight*.55-box.top;const path=$('#jdot');
 let lo=0,hi=JP.len;for(let k=0;k<22;k++){const m=(lo+hi)/2;path.getPointAtLength(m).y<ty?lo=m:hi=m}const L=RM?JP.len:lo;
 $('#jmp').style.strokeDashoffset=JP.len-L;const p=path.getPointAtLength(L),q=path.getPointAtLength(Math.min(JP.len,L+3)),o=path.getPointAtLength(Math.max(0,L-3));const ang=Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI;
 const pl=$('#jplane');pl.style.transform=`translate(${p.x}px,${p.y}px) rotate(${ang}deg)`;pl.style.opacity=scrollY>8&&L<JP.len-2?1:0;
