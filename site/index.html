@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-<link rel="preload" as="image" href="img/earth_day_2k.jpg" crossorigin>
 <title>Jiya Gandhi · solo in the mountains</title>
-<meta name="claude:search" content="Personal travel website of an Indian solo traveller and mountain lover who looks for companions to join her Himalayan trips. It opens with a revolving Earth that zooms in to reveal a mountain photo hero with a cursor trail of destination photos, then scroll-expanding full-screen trip photos, a journal where a paper plane traces a dotted route through blog posts, long blog pages, and a polaroid wall on a red thread with fairy lights. White, forest green and sky blue, Arial type, like a travel blog crossed with an adventure brand site.">
+<meta name="claude:search" content="Personal travel website of an Indian solo traveller and mountain lover who looks for companions to join her Himalayan trips. It opens on a mountain photo hero with a cursor trail of destination photos, then scroll-expanding full-screen trip photos, a journal where a paper plane traces a dotted route through blog posts, long blog pages, and a polaroid wall on a red thread with fairy lights. White, forest green and sky blue, Arial type, like a travel blog crossed with an adventure brand site.">
 <style>
 /* Plan: white ground, forest green #1e4d3a dominant ink, sky blue #2f78a8 support, warm thread red only on the polaroid wall. Arial everywhere. */
 :root{color-scheme:light;--cream:#faf6ee;--beige:#f3ebdc;--sand:#e9dcc4;--brown:#8b6a44;--bg:#fffdf9;--soft:#eef5f0;--ink:#14241c;--mut:#566a60;--grn:#1e6b4a;--grn2:#2f7a57;--blu:#2f78a8;--line:#dbe6df}
@@ -59,15 +58,6 @@ a{color:inherit}img{display:block;max-width:100%}button,input,select,textarea{fo
 </style>
 </head>
 <body>
-
-<style>
-#intro{position:fixed;inset:0;z-index:100;transition:opacity .6s ease!important;background:radial-gradient(circle at 50% 45%,#ffffff 0%,#e6f2fb 45%,#cfe5f4 100%);display:grid;place-items:center;transition:opacity 1.1s ease}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro p{position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:#2f5b7a;font-size:clamp(15px,2vw,18px);margin:0;letter-spacing:.02em;transition:opacity .6s}
-#intro.out{opacity:0;pointer-events:none}#intro.out p{opacity:0}
-#site{transform-origin:50% 40%}#site.zoom{animation:zin .9s cubic-bezier(.2,.7,.2,1) backwards}@keyframes zin{from{transform:scale(1.12);opacity:.4}to{transform:none;opacity:1}}
-</style>
-<div id="intro" aria-hidden="true"><canvas id="eg"></canvas><p>Finding the mountains…</p></div>
 
 <div id="site">
 <style>
@@ -449,7 +439,7 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 </style>
 <footer><div class="w"><div class="fg"><div><a href="#home" class="logo">Jiya Gandhi</a><p>Solo traveller from Delhi, happiest somewhere above 3,000 metres.</p></div>
 <nav aria-label="Footer"><a href="#trips">Trips 2027</a><a href="#journal">Journal</a><a href="#about">About me</a><a href="#join">Travel with me</a></nav></div>
-<p class="cr">© 2026 Jiya Gandhi · Photos from Unsplash, used under the Unsplash License. Earth imagery: NASA Blue Marble.</p></div></footer>
+<p class="cr">© 2026 Jiya Gandhi · Photos from Unsplash, used under the Unsplash License.</p></div></footer>
 </div>
 
 <style>
@@ -505,7 +495,6 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;z-index:85;translate:-50% calc(100% + 40px);background:var(--grn2);color:#fff;padding:14px 22px;border-radius:99px;transition:translate .5s;max-width:calc(100% - 32px);text-align:center"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -855,39 +844,8 @@ scrollTo(0,0);if(name==='journal')renderJournal();else requestAnimationFrame(bui
 document.title=name==='home'?'Jiya Gandhi · solo in the mountains':(name==='trip'?TM[arg]?.name:name==='blog'?BM[arg]?.title:$('#p-'+name+' h1')?.textContent)+' · Jiya Gandhi'}
 addEventListener('hashchange',route);
 
-/* ---------------- Intro: revolving Earth, zoom into the Himalaya ---------------- */
-function intro(done){const T=window.THREE,box=$('#intro');let finished=false;const finish=()=>{if(finished)return;finished=true;box.classList.add('out');$('#site').classList.add('zoom');setTimeout(()=>$('#site').classList.remove('zoom'),1000);setTimeout(()=>box.remove(),1200);done()};
-if(!T||RM){finish();return}
-let R;try{R=new T.WebGLRenderer({canvas:$('#eg'),antialias:true,alpha:true})}catch(e){finish();return}
-R.setPixelRatio(Math.min(devicePixelRatio,1.5));const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.01,100);cam.position.z=7.6;
-const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<700?9.4:7.6;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
-sc.add(new T.AmbientLight(0xffffff,.55));const sun=new T.DirectionalLight(0xffffff,1.05);sun.position.set(-3,1.5,4);sc.add(sun);
-const L=new T.TextureLoader();const g=new T.Group();sc.add(g);
-const earth=new T.Mesh(new T.SphereGeometry(1,96,96),new T.MeshPhongMaterial({shininess:16,specular:new T.Color(0x2a3a4a),bumpScale:.035}));g.add(earth);
-const clouds=new T.Mesh(new T.SphereGeometry(1.01,64,64),new T.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.85,depthWrite:false}));g.add(clouds);
-{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,62,128,128,128);gr.addColorStop(0,'rgba(90,170,240,.45)');gr.addColorStop(.5,'rgba(90,170,240,.12)');gr.addColorStop(1,'rgba(90,170,240,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));sp.scale.setScalar(2.9);sp.renderOrder=-1;sc.add(sp)}
-g.rotation.x=.25;g.rotation.y=-(79+90)*Math.PI/180-2.1;let loaded=0,t0=performance.now(),phase=0,pz=0,rotY=0;
-const ok=()=>{if(++loaded===1)t0=performance.now()};
-const ani=R.capabilities.getMaxAnisotropy();
-earth.material.map=L.load('img/earth_day_2k.jpg',t=>{t.anisotropy=ani;earth.material.needsUpdate=true;ok();
- // sharper 4K Blue Marble for the close-up, decoded off the main thread so the spin doesn't stutter
- if(innerWidth>700&&window.createImageBitmap)try{new T.ImageBitmapLoader().setOptions({imageOrientation:'flipY'}).load('img/earth_day_4k.jpg',bmp=>{const h=new T.CanvasTexture(bmp);h.flipY=false;h.anisotropy=ani;earth.material.map=h;earth.material.needsUpdate=true},undefined,()=>{})}catch(e){}},undefined,finish);
-L.load('img/earth_bump.jpg',t=>{earth.material.bumpMap=t;earth.material.needsUpdate=true});
-L.load('img/earth_water.jpg',t=>{earth.material.specularMap=t;earth.material.needsUpdate=true});
-L.load('img/earth_clouds.jpg',t=>{clouds.material.alphaMap=t;clouds.material.needsUpdate=true},undefined,()=>{clouds.visible=false});clouds.material.opacity=0;
-// target: Himalaya ~ lat 31, lon 79 facing camera. Sphere UV: lon L faces +z when rotY = -(L+90)deg
-const TY=-(79+90)*Math.PI/180,TX=31*Math.PI/180;
-setTimeout(()=>{if(loaded<1)finish()},3500);
-(function loop(now){if(finished&&phase===3)return;requestAnimationFrame(loop);const el=(now-t0)/1000;
-if(loaded<1){g.rotation.y+=.004;R.render(sc,cam);return}
-if(clouds.material.alphaMap&&clouds.material.opacity<.85)clouds.material.opacity+=.02;
-if(phase===0){g.rotation.y+=.02;if(el>.35){phase=1;t0=now;rotY=g.rotation.y;const tgt=TY+Math.ceil((rotY-TY)/(Math.PI*2))*Math.PI*2;g.userData.tgt=tgt}}
-else if(phase===1){const k=clamp(el/.9),e=1-Math.pow(1-k,3);g.rotation.y=rotY+(g.userData.tgt-rotY)*e;g.rotation.x=.25+(TX-.25)*e;if(k>=1){phase=2;t0=now;pz=cam.position.z}}
-else if(phase===2){const k=clamp(el/1.1),e=k*k*k;cam.position.z=pz+(1.08-pz)*e;if(k>.6&&!finished)finish();if(k>=1)phase=3}
-clouds.rotation.y+=.0006;R.render(sc,cam)})(performance.now());}
-
 /* ---------------- Boot ---------------- */
-buildHome();seatsSlider();placesRing();starSky();skyHero();route();intro(()=>{});
+buildHome();seatsSlider();placesRing();starSky();skyHero();route();
 }
 </script>
 </body>
